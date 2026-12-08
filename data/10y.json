@@ -1,7 +1,7 @@
 {
   "series": "10-Year U.S. Treasury par yield (BC_10YEAR)",
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "value": 5.01,
   "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-  "updated_at": "2026-12-08T00:50:21+00:00"
+  "updated_at": "2026-12-08T22:03:12+00:00"
 }
