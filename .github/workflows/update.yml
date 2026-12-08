@@ -1,0 +1,36 @@
+name: Update 10-year Treasury
+
+on:
+  schedule:
+    # Treasury usually posts the day's curve between 3:30 and 6 p.m. ET; check a few times that evening, Mon-Fri.
+    - cron: "15 21 * * 1-5"
+    - cron: "15 23 * * 1-5"
+    - cron: "30 1 * * 2-6"
+    # Saturday catch-up in case a weekday run was skipped.
+    - cron: "0 14 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-treasury
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python update.py
+      - name: Commit if the rate changed
+        run: |
+          if git diff --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/10y.json
+          git commit -m "10-year Treasury $(python -c 'import json;d=json.load(open("data/10y.json"));print(d["date"], d["value"])')"
+          git push
